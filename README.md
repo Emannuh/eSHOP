@@ -20,6 +20,22 @@ built for Kenyan merchants. Mobile-first, HTMX-powered, no SPA required.
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    S["Shopper"] --> N["Nginx"]
+    N --> W["Django + Gunicorn<br/>HTMX, Tailwind"]
+    W --> P[("PostgreSQL")]
+    W --> R[("Redis")]
+    W <--> D["M-Pesa Daraja<br/>STK Push"]
+    R --> C["Celery worker + Beat<br/>SMS, email, payment checks"]
+```
+
+CI lints with ruff, runs pytest against PostgreSQL and Redis, and builds the Docker image on `main`. See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the containers, apps, checkout sequence and CI pipeline.
+
+---
+
 ## Local Setup
 
 ### Prerequisites
